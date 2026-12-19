@@ -1,0 +1,15 @@
+# Render Blueprint for the search API (Docker, free plan, Singapore).
+services:
+  - type: web
+    name: mini-search-engine-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - Dockerfile
+        - engine/**

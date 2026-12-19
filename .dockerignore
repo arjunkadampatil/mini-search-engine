@@ -1,0 +1,6 @@
+**
+!engine/pyproject.toml
+!engine/uv.lock
+!engine/minisearch/**
+!engine/data/sample/**
+**/__pycache__
