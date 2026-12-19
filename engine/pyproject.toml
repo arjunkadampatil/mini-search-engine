@@ -1,0 +1,34 @@
+[project]
+name = "minisearch"
+version = "1.0.0"
+description = "A small web search engine built from scratch: polite crawler, positional inverted index in SQLite, BM25/TF-IDF, PageRank, SimHash."
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.128.*", "uvicorn==0.38.*"]
+
+[dependency-groups]
+crawl = ["beautifulsoup4==4.13.*", "lxml==6.*", "requests==2.32.*"]
+dev = [
+  { include-group = "crawl" },
+  "pytest==8.*",
+  "pytest-cov==7.*",
+  "httpx==0.28.*",
+  "nltk==3.9.*",
+  "ruff==0.14.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["minisearch"]
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
