@@ -192,17 +192,17 @@ def svg_chart(result: dict) -> str:
 
 
 def write_outputs(result: dict, root: Path) -> None:
-    (root / "engine/eval/results.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    (root / "engine/eval/results.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     summary = {k: v for k, v in result.items() if k != "per_query"}
-    (root / "web/src/data/eval.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    (root / "web/src/data/eval.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     (root / "docs").mkdir(exist_ok=True)
-    (root / "docs/eval-chart.svg").write_text(svg_chart(result), encoding="utf-8")
+    (root / "docs/eval-chart.svg").write_text(svg_chart(result), encoding="utf-8", newline="\n")
     readme = root / "README.md"
     if readme.exists():
         text = readme.read_text(encoding="utf-8")
         block = f"<!-- eval:start -->\n{markdown(result)}\n<!-- eval:end -->"
         readme.write_text(re.sub(r"<!-- eval:start -->.*?<!-- eval:end -->", lambda _: block, text, flags=re.S),
-                          encoding="utf-8")  # fmt: skip
+                          encoding="utf-8", newline="\n")  # fmt: skip
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -219,14 +219,16 @@ def main(argv: list[str] | None = None) -> None:
     queries = doc["queries"]
     if a.apply:
         apply_review(a.apply.read_text(encoding="utf-8"), queries)
-        a.queries.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        a.queries.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         return
     index = Index(a.index)
     if a.review:
-        a.review.write_text(review(index, queries), encoding="utf-8")
+        a.review.write_text(review(index, queries), encoding="utf-8", newline="\n")
         return
     if a.pool:
-        a.pool.write_text(json.dumps(pool(index, queries), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        a.pool.write_text(
+            json.dumps(pool(index, queries), indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
         return
     result = evaluate(index, queries)
     write_outputs(result, a.root)
