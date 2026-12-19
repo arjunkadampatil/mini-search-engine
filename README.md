@@ -8,7 +8,7 @@
 
 A web search engine written from scratch over **4,949 Wikipedia computer-science articles**. It has a polite crawler, a positional inverted index stored in SQLite, BM25 and TF-IDF ranking blended with PageRank, and SimHash near-duplicate removal. Queries support exact phrases, AND/OR/NOT, spelling correction and autocomplete. No Elasticsearch, Lucene or search library is used.
 
-**Live demo:** https://mini-search-arjunkadam.vercel.app · **API docs:** https://mini-search-engine-api.onrender.com/api/docs
+**Live demo:** https://mini-search-arjunkadam.vercel.app · **API docs:** https://mini-search-engine-api-phqj.onrender.com/api/docs
 
 > The API runs on Render's free plan and sleeps when idle, so the first search after a quiet spell can take up to a minute while it wakes up.
 
@@ -136,7 +136,7 @@ Interactive docs live at `/api/docs` (OpenAPI at `/api/openapi.json`).
 | `GET /api/health` | `{"status": "ok", "documents": N}` (Render health check) |
 
 ```bash
-curl 'https://mini-search-engine-api.onrender.com/api/search?q=%22hash+table%22+-cryptographic&mode=bm25'
+curl 'https://mini-search-engine-api-phqj.onrender.com/api/search?q=%22hash+table%22+-cryptographic&mode=bm25'
 ```
 
 ## Tests
