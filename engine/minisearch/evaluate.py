@@ -140,7 +140,7 @@ def markdown(result: dict) -> str:
 
 def svg_chart(result: dict) -> str:
     """A static light-mode grouped bar chart for the README, with direct value labels and a legend."""
-    w, h, left, top, bottom = 720, 330, 44, 56, 36
+    w, h, left, top, bottom = 720, 340, 44, 70, 36
     plot_w, plot_h = w - left - 12, h - top - bottom
     metrics = [("p10", "Precision@10"), ("mrr", "MRR"), ("ndcg10", "nDCG@10")]
     methods = result["methods"]
