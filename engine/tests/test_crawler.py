@@ -43,6 +43,13 @@ def test_parse_article():
     assert art.links == ["Data structure", "Associative array", "Hash function"]
 
 
+def test_section_redirects_share_the_article_url():
+    html = ARTICLE.replace("wiki/Hash_table", "wiki/Hash_table#Collision_resolution", 1)
+    assert parse_article(html, "https://en.wikipedia.org/wiki/Collision_resolution").url == (
+        "https://en.wikipedia.org/wiki/Hash_table"
+    )
+
+
 def test_parse_category():
     assert parse_category(CATEGORY) == (["Category:Hashing"], ["Hash table"])
 

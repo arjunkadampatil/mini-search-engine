@@ -17,7 +17,7 @@ from array import array
 from collections import Counter
 from collections.abc import Iterable, Iterator
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urldefrag, urlsplit
 
 from .pagerank import pagerank
 from .postings import encode_doc
@@ -144,7 +144,7 @@ def build(pages: Iterable[dict], out: Path, source: str = "", log=print) -> dict
     db.executemany(
         "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (
-            (doc, p["url"], p["title"], lengths[doc], norms[doc], ranks[doc], pr_norm[doc], inlinks[doc],
+            (doc, urldefrag(p["url"]).url, p["title"], lengths[doc], norms[doc], ranks[doc], pr_norm[doc], inlinks[doc],
              zlib.compress(p["text"].encode(), 6))
             for doc, p in enumerate(kept)
         ),

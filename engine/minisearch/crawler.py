@@ -17,7 +17,7 @@ import time
 import urllib.robotparser
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import quote, unquote, urldefrag, urlsplit
 
 import requests
 from bs4 import BeautifulSoup, Tag
@@ -109,7 +109,8 @@ class Article:
 def parse_article(html: str, url: str) -> Article:
     soup = BeautifulSoup(html, "lxml")
     canonical = soup.find("link", rel="canonical")
-    url = canonical["href"] if isinstance(canonical, Tag) and canonical.get("href") else url
+    # A redirect into a section (Binary_CORDIC -> CORDIC#Binary) is the same page as the article itself.
+    url = urldefrag(canonical["href"] if isinstance(canonical, Tag) and canonical.get("href") else url).url
     heading = soup.find(id="firstHeading")
     title = heading.get_text(" ", strip=True) if heading else (title_from_href(urlsplit(url).path) or url)
     body = soup.select_one("#mw-content-text .mw-parser-output") or soup.body or soup
