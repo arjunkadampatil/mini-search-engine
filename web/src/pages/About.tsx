@@ -115,7 +115,7 @@ export default function About() {
         ) : (
           <>
             <p className="mt-3 text-sm leading-relaxed">
-              {evaluation.queries} test queries with relevance labels drafted with AI assistance and reviewed by Arjun (graded 0–2, judged on the pooled top 10 of all three methods). Precision@10 and MRR count grade 1 and 2 as relevant; nDCG@10 uses the grades.
+              {evaluation.queries} test queries with relevance labels drafted with AI assistance and reviewed by Arjun (graded 0–2, judged on the pooled top 10 of all three methods). Precision@10 and MRR count grade 1 and 2 as relevant; nDCG@10 uses the grades. BM25 scored best, so it is the default; adding PageRank lifts broad, well-linked overview pages, which helps some queries and hurts others.
             </p>
             <div className="mt-4">
               <EvalChart methods={methods} />

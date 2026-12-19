@@ -6,7 +6,7 @@ export const MODES: { value: Mode; label: string }[] = [
   { value: 'bm25_pagerank', label: 'BM25 + PageRank' },
 ];
 
-export const DEFAULT_MODE: Mode = 'bm25_pagerank';
+export const DEFAULT_MODE: Mode = 'bm25';
 
 export function isMode(value: string | null): value is Mode {
   return MODES.some((m) => m.value === value);

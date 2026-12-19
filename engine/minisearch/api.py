@@ -41,7 +41,7 @@ def index() -> Index:
 @app.get("/api/search", summary="Search the index")
 async def search(
     q: Annotated[str, Query(min_length=1, max_length=200, description='Words, "phrases", AND / OR / NOT, -word')],
-    mode: Mode = "bm25_pagerank",
+    mode: Mode = "bm25",
     page: Annotated[int, Query(ge=1, le=100)] = 1,
     size: Annotated[int, Query(ge=1, le=50)] = 10,
     pr_weight: Annotated[float, Query(ge=0, le=1, description="PageRank share of the final score")] = PAGERANK_WEIGHT,

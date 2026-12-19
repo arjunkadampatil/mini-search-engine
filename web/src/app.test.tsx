@@ -96,11 +96,11 @@ describe('results', () => {
     expect(screen.getAllByRole('link', { name: 'Indexed text' })[0]).toHaveAttribute('href', '/doc/7?q=binary%20search%20tree');
     expect(screen.getByRole('link', { name: 'Page 3' })).toHaveAttribute('href', '/search?q=binary+search+tree&page=3');
     expect(screen.getByText('1')).toHaveAttribute('aria-current', 'page');
-    expect(calls[0].searchParams.get('mode')).toBe('bm25_pagerank');
+    expect(calls[0].searchParams.get('mode')).toBe('bm25');
 
-    await userEvent.click(screen.getByRole('radio', { name: 'BM25' }));
-    expect(location()).toBe('/search?q=binary+search+tree&mode=bm25');
-    await waitFor(() => expect(calls.at(-1)?.searchParams.get('mode')).toBe('bm25'));
+    await userEvent.click(screen.getByRole('radio', { name: 'BM25 + PageRank' }));
+    expect(location()).toBe('/search?q=binary+search+tree&mode=bm25_pagerank');
+    await waitFor(() => expect(calls.at(-1)?.searchParams.get('mode')).toBe('bm25_pagerank'));
   });
 
   it('offers a spelling correction and handles no results', async () => {

@@ -176,7 +176,7 @@ class Index:
     # --- search -------------------------------------------------------------------------------------------------
 
     def search(
-        self, text: str, mode: str = "bm25_pagerank", page: int = 1, size: int = 10, pr_weight: float = PAGERANK_WEIGHT
+        self, text: str, mode: str = "bm25", page: int = 1, size: int = 10, pr_weight: float = PAGERANK_WEIGHT
     ) -> Results:
         t0 = time.perf_counter()
         if mode not in MODES:

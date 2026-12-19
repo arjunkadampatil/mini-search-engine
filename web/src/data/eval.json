@@ -1,7 +1,30 @@
 {
-  "date": null,
-  "queries": 0,
-  "k": 10,
-  "pr_weight": 0.2,
-  "methods": []
+ "date": "2026-12-19",
+ "queries": 20,
+ "documents": 4949,
+ "k": 10,
+ "pr_weight": 0.2,
+ "methods": [
+  {
+   "mode": "tfidf",
+   "label": "TF-IDF",
+   "p10": 0.465,
+   "mrr": 0.7363,
+   "ndcg10": 0.5134
+  },
+  {
+   "mode": "bm25",
+   "label": "BM25",
+   "p10": 0.615,
+   "mrr": 0.95,
+   "ndcg10": 0.7756
+  },
+  {
+   "mode": "bm25_pagerank",
+   "label": "BM25 + PageRank",
+   "p10": 0.57,
+   "mrr": 0.9333,
+   "ndcg10": 0.7477
+  }
+ ]
 }

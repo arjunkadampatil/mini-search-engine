@@ -3,83 +3,273 @@
  "queries": [
   {
    "query": "shortest path algorithm",
-   "relevant": {}
+   "relevant": {
+    "Hub labels": 2,
+    "Yen's algorithm": 2,
+    "Seidel's algorithm": 2,
+    "Johnson's algorithm": 2,
+    "k shortest path routing": 2,
+    "Suurballe's algorithm": 2,
+    "Brandes' algorithm": 1,
+    "Dijkstra's algorithm": 2,
+    "Floyd–Warshall algorithm": 2,
+    "Parallel single-source shortest path algorithm": 2,
+    "Auction algorithm": 1,
+    "Bellman–Ford algorithm": 2,
+    "A* search algorithm": 2,
+    "Pathfinding": 1
+   }
   },
   {
    "query": "balanced binary search tree",
-   "relevant": {}
+   "relevant": {
+    "Search tree": 1,
+    "Order statistic tree": 1,
+    "Right rotation": 1,
+    "Left rotation": 1,
+    "Tree sort": 1,
+    "Range tree": 1,
+    "Self-balancing binary search tree": 2,
+    "Scapegoat tree": 2,
+    "AVL tree": 2,
+    "Day–Stout–Warren algorithm": 2,
+    "B-tree": 1,
+    "Splay tree": 2
+   }
   },
   {
    "query": "hash table collision resolution",
-   "relevant": {}
+   "relevant": {
+    "Double hashing": 2,
+    "k -independent hashing": 1,
+    "Dynamic perfect hashing": 2,
+    "Universal hashing": 1,
+    "Perfect hash function": 1,
+    "Cuckoo hashing": 2,
+    "Linear probing": 2,
+    "Hash table": 2,
+    "Hash function": 1
+   }
   },
   {
    "query": "garbage collection",
-   "relevant": {}
+   "relevant": {
+    "Write barrier": 1,
+    "Concurrent mark sweep collector": 2,
+    "Garbage-first collector": 2,
+    "Ephemeron": 1,
+    "Mark–compact algorithm": 2,
+    "Memory management": 1
+   }
   },
   {
    "query": "public key encryption",
-   "relevant": {}
+   "relevant": {
+    "Cryptosystem": 1,
+    "Key transparency": 1,
+    "List of cryptosystems": 1,
+    "Hybrid cryptosystem": 2,
+    "Malleability (cryptography)": 1,
+    "Encryption": 1,
+    "Cryptography": 1,
+    "Key (cryptography)": 1,
+    "S/MIME": 1,
+    "Post-quantum cryptography": 1
+   }
   },
   {
    "query": "sql query optimization",
-   "relevant": {}
+   "relevant": {
+    "Query optimization": 2,
+    "Prepared statement": 1,
+    "Materialized view": 1
+   }
   },
   {
    "query": "neural network training",
-   "relevant": {}
+   "relevant": {
+    "Almeida–Pineda recurrent backpropagation": 2,
+    "Lottery ticket hypothesis": 1,
+    "Grokking (machine learning)": 1,
+    "Curriculum learning": 2,
+    "Highway network": 1,
+    "Neural network (machine learning)": 2,
+    "Types of artificial neural networks": 1,
+    "History of artificial neural networks": 1,
+    "Neural scaling law": 1,
+    "Machine learning": 1,
+    "Convolutional neural network": 1,
+    "Backpropagation": 2
+   }
   },
   {
    "query": "tcp congestion control",
-   "relevant": {}
+   "relevant": {
+    "DECbit": 2,
+    "Rate Based Satellite Control Protocol": 1,
+    "Nagle's algorithm": 1,
+    "Fairness measure": 1,
+    "Karn's algorithm": 1,
+    "QUIC": 1
+   }
   },
   {
    "query": "virtual memory paging",
-   "relevant": {}
+   "relevant": {
+    "Address space": 1,
+    "Memory management (operating systems)": 2,
+    "LIRS caching algorithm": 1,
+    "Page replacement algorithm": 2,
+    "Memory hierarchy": 1,
+    "Memory management": 1,
+    "Operating system": 1
+   }
   },
   {
    "query": "consensus in distributed systems",
-   "relevant": {}
+   "relevant": {
+    "Distributed algorithm": 1,
+    "Chandra–Toueg consensus algorithm": 2,
+    "Distributed ledger": 1,
+    "Brooks–Iyengar algorithm": 1,
+    "Paxos (computer science)": 2,
+    "Raft (algorithm)": 2,
+    "Byzantine fault": 2
+   }
   },
   {
    "query": "lexical analysis parser",
-   "relevant": {}
+   "relevant": {
+    "Ragel": 1,
+    "Parsing": 2,
+    "Multi-pass compiler": 1,
+    "History of compiler construction": 1,
+    "Compiler": 1,
+    "Syntactic parsing (computational linguistics)": 1,
+    "Compiler-compiler": 2
+   }
   },
   {
    "query": "image segmentation",
-   "relevant": {}
+   "relevant": {
+    "Segment Anything": 2,
+    "U-Net": 2,
+    "Object co-segmentation": 2,
+    "Image analysis": 1,
+    "Image texture": 1,
+    "Graph cuts in computer vision and artificial intelligence": 2,
+    "Saliency map": 1,
+    "Computer vision": 1
+   }
   },
   {
    "query": "sorting algorithm complexity",
-   "relevant": {}
+   "relevant": {
+    "Adaptive sort": 1,
+    "Tree sort": 1,
+    "Internal sort": 1,
+    "Counting sort": 1,
+    "Strand sort": 1,
+    "Sorting": 1,
+    "Pairwise sorting network": 1,
+    "Interpolation sort": 1,
+    "Sorting algorithm": 2,
+    "sort (C++)": 1,
+    "Bucket sort": 1,
+    "Slowsort": 1,
+    "Merge sort": 1,
+    "X + Y sorting": 1,
+    "Bead sort": 1,
+    "Quicksort": 1,
+    "Radix sort": 1
+   }
   },
   {
    "query": "turing machine",
-   "relevant": {}
+   "relevant": {
+    "Enumerator (computer science)": 1,
+    "Turing reduction": 1,
+    "Description number": 1,
+    "Recursively enumerable language": 1,
+    "Recursive language": 1,
+    "Computation history": 1,
+    "Turing completeness": 2,
+    "Turing machine equivalents": 2,
+    "Computability": 1,
+    "Church–Turing thesis": 1,
+    "Busy beaver": 1,
+    "Hypercomputation": 1,
+    "Halting problem": 1
+   }
   },
   {
    "query": "ray tracing",
-   "relevant": {}
+   "relevant": {
+    "Trace tree": 1,
+    "Cone tracing": 2,
+    "Eric Haines": 1,
+    "Ray tracing (physics)": 1,
+    "Bounding volume hierarchy": 1,
+    "Reflection (computer graphics)": 1,
+    "Bounding interval hierarchy": 1,
+    "POV-Ray": 1,
+    "Ray tracing (graphics)": 2,
+    "Path tracing": 2,
+    "Spatiotemporal reservoir resampling": 1,
+    "Rendering equation": 1
+   }
   },
   {
    "query": "sql injection attack",
-   "relevant": {}
+   "relevant": {
+    "Prepared statement": 2,
+    "Language-theoretic security": 1,
+    "Vulnerability (computer security)": 1,
+    "Secure coding": 1
+   }
   },
   {
    "query": "word embeddings",
-   "relevant": {}
+   "relevant": {
+    "Embedding (machine learning)": 2,
+    "Sentence embedding": 1,
+    "ELMo": 2,
+    "Knowledge graph embedding": 1
+   }
   },
   {
    "query": "inverted index",
-   "relevant": {}
+   "relevant": {
+    "Inverted index": 2,
+    "Substring index": 1,
+    "Postings list": 2,
+    "BitFunnel": 1,
+    "Database index": 1
+   }
   },
   {
    "query": "functional programming language",
-   "relevant": {}
+   "relevant": {
+    "Concatenative programming language": 1,
+    "Frenetic (programming language)": 1,
+    "List of programming languages by type": 1,
+    "ISWIM": 2,
+    "Oz (programming language)": 1,
+    "Lisp (programming language)": 1,
+    "Haskell": 2
+   }
   },
   {
    "query": "cache coherence",
-   "relevant": {}
+   "relevant": {
+    "Directory-based coherence": 2,
+    "Directory-based cache coherence": 2,
+    "Distributed cache": 1,
+    "Cache control instruction": 1,
+    "Shared memory": 1,
+    "Manycore processor": 1,
+    "Cache (computing)": 1
+   }
   }
  ]
 }
