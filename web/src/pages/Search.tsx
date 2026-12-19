@@ -28,16 +28,21 @@ export default function Search() {
       {!q && <p className="muted mt-8">Type a query to search.</p>}
 
       <div aria-live="polite" aria-busy={loading}>
+        {/* Same rhythm as the real results, and taller than the screen, so nothing moves when they arrive. */}
         {loading && (
-          <ul className="mt-6 space-y-7" aria-label="Loading results">
-            {[0, 1, 2].map((i) => (
-              <li key={i} className="animate-pulse space-y-2">
-                <div className="h-3 w-48 rounded bg-slate-200 dark:bg-slate-800" />
-                <div className="h-5 w-72 max-w-full rounded bg-slate-200 dark:bg-slate-800" />
-                <div className="h-3 w-full rounded bg-slate-200 dark:bg-slate-800" />
-              </li>
-            ))}
-          </ul>
+          <div className="animate-pulse" aria-label="Loading results">
+            <div className="mt-4 h-5 w-52 rounded bg-slate-200 dark:bg-slate-800" />
+            <ul className="mt-6 space-y-7">
+              {Array.from({ length: 10 }, (_, i) => (
+                <li key={i} className="space-y-2">
+                  <div className="h-4 w-48 rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-6 w-72 max-w-full rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-11 w-full rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-4 w-32 rounded bg-slate-200 dark:bg-slate-800" />
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
 
         {error && (
