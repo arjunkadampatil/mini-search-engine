@@ -68,3 +68,30 @@ def test_markdown_and_svg_escape_nothing_unexpected():
     assert "1,234 documents" in markdown(result)
     svg = svg_chart(result)
     assert svg.startswith("<svg") and "BM25, nDCG@10: 0.000" in svg
+
+
+def test_review_round_trip(tmp_path, index_path, queries):
+    out = tmp_path / "review.md"
+    main(["--index", str(index_path), "--queries", str(queries), "--review", str(out)])
+    text = out.read_text(encoding="utf-8")
+    assert "## 1. binary search" in text and "## 2. programming language" in text
+    assert "| 2 | [Binary search algorithm](https://en.wikipedia.org/wiki/Binary_search) |" in text
+    assert "| 0 | [Machine learning](" in text
+
+    edited = text.replace("| 2 | [Binary search algorithm]", "| 1 | [Binary search algorithm]")
+    edited = edited.replace("| 0 | [Machine learning](", "| 1 | [Machine learning](")
+    out.write_text(edited, encoding="utf-8")
+    main(["--queries", str(queries), "--apply", str(out)])
+    labels = json.loads(queries.read_text())["queries"]
+    assert labels[0]["relevant"] == {"Binary search algorithm": 1, "Binary search tree": 1}
+    assert labels[1]["relevant"]["Machine learning"] == 1
+
+
+def test_apply_rejects_a_mismatched_review(tmp_path, queries):
+    bad = tmp_path / "bad.md"
+    bad.write_text("## 1. something else\n\n| 2 | [X](u) | s | 1 |\n## 2. programming language\n")
+    with pytest.raises(ValueError, match="does not match"):
+        main(["--queries", str(queries), "--apply", str(bad)])
+    bad.write_text("## 1. binary search\n")
+    with pytest.raises(ValueError, match="expected 2"):
+        main(["--queries", str(queries), "--apply", str(bad)])

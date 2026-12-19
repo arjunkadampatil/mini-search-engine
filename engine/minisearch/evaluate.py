@@ -2,6 +2,8 @@
 
     python -m minisearch.evaluate --index data/index.sqlite                 # score, update README, web data, chart
     python -m minisearch.evaluate --index data/index.sqlite --pool out.json # top 20 of every method, for labelling
+    python -m minisearch.evaluate --index data/index.sqlite --review eval/labels_review.md  # file for a person to check
+    python -m minisearch.evaluate --apply eval/labels_review.md            # copy the checked labels back
 
 Labels live in eval/queries.json as {"query": ..., "relevant": {"Article title": grade}}, grade 2 = highly relevant,
 1 = relevant; anything unlabelled counts as 0.
@@ -84,6 +86,44 @@ def pool(index: Index, queries: list[dict], depth: int = 20) -> list[dict]:
         titles = dict.fromkeys(t for mode in MODES for t in ranked_titles(index, q["query"], mode, depth))
         out.append({"query": q["query"], "candidates": {t: q.get("relevant", {}).get(t) for t in titles}})
     return out
+
+
+REVIEW_ROW = re.compile(r"^\| *([012]) *\| *\[(.+?)\]\(")
+
+
+def review(index: Index, queries: list[dict], depth: int = K) -> str:
+    """A Markdown file listing each query's pooled top `depth` with the proposed label, for checking by a person."""
+    lines = [
+        "# Relevance labels: review",
+        "",
+        "Each table is the union of the top 10 results of TF-IDF, BM25 and BM25 + PageRank for one query.",
+        "Change the number in the **Label** column where you disagree: 2 = the article is about the topic,",
+        "1 = it covers the topic substantially, 0 = not relevant. **Ranks** shows the position under TF-IDF / BM25 /",
+        "BM25 + PageRank (– = not in that top 10). Labels are read back with `python -m minisearch.evaluate --apply`.",
+    ]
+    for n, q in enumerate(queries, 1):
+        ranks = {mode: ranked_titles(index, q["query"], mode, depth) for mode in MODES}
+        parsed = parse(q["query"])
+        lines += ["", f"## {n}. {q['query']}", "", "| Label | Article | Snippet | Ranks |", "|---|---|---|---|"]
+        for title in dict.fromkeys(t for mode in MODES for t in ranks[mode]):
+            doc = index.titles.index(title)
+            snippet = "".join(s["text"] for s in index.snippet(doc, parsed, width=140)).replace("|", "/")
+            where = " / ".join(str(ranks[m].index(title) + 1) if title in ranks[m] else "–" for m in MODES)
+            label = q.get("relevant", {}).get(title, 0)
+            lines.append(f"| {label} | [{title}]({index.urls[doc]}) | {snippet} | {where} |")
+    return "\n".join(lines) + "\n"
+
+
+def apply_review(text: str, queries: list[dict]) -> None:
+    """Copies the labels from an edited review file back into the queries (grade 0 is stored as absent)."""
+    sections = re.split(r"^## \d+\. ", text, flags=re.M)[1:]
+    if len(sections) != len(queries):
+        raise ValueError(f"review has {len(sections)} queries, expected {len(queries)}")
+    for q, section in zip(queries, sections, strict=True):
+        if section.splitlines()[0].strip() != q["query"]:
+            raise ValueError(f"review section {section.splitlines()[0]!r} does not match {q['query']!r}")
+        labels = {m.group(2): int(m.group(1)) for line in section.splitlines() if (m := REVIEW_ROW.match(line))}
+        q["relevant"] = {t: g for t, g in labels.items() if g > 0}
 
 
 def markdown(result: dict) -> str:
@@ -171,10 +211,20 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--index", type=Path, default=Path("data/index.sqlite"))
     p.add_argument("--queries", type=Path, default=root / "engine/eval/queries.json")
     p.add_argument("--pool", type=Path, help="write the judging pool here instead of scoring")
+    p.add_argument("--review", type=Path, help="write a Markdown review file of the labelled pool instead of scoring")
+    p.add_argument("--apply", type=Path, help="copy the labels from an edited review file into --queries and stop")
     p.add_argument("--root", type=Path, default=root, help="repository root for the outputs")
     a = p.parse_args(argv)
+    doc = json.loads(a.queries.read_text(encoding="utf-8"))
+    queries = doc["queries"]
+    if a.apply:
+        apply_review(a.apply.read_text(encoding="utf-8"), queries)
+        a.queries.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
     index = Index(a.index)
-    queries = json.loads(a.queries.read_text(encoding="utf-8"))["queries"]
+    if a.review:
+        a.review.write_text(review(index, queries), encoding="utf-8")
+        return
     if a.pool:
         a.pool.write_text(json.dumps(pool(index, queries), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         return
