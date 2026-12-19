@@ -1,5 +1,5 @@
 {
- "note": "Relevance labels written by hand for this repository (not a standard test collection). Judged on the pooled top 20 of TF-IDF, BM25 and BM25+PageRank. 2 = highly relevant (the article is about the topic), 1 = relevant (covers it substantially), unlisted = not relevant.",
+ "note": "Relevance labels drafted with AI assistance and reviewed by Arjun for this repository (not a standard test collection). Judged on the pooled top 20 of TF-IDF, BM25 and BM25+PageRank. 2 = highly relevant (the article is about the topic), 1 = relevant (covers it substantially), unlisted = not relevant.",
  "queries": [
   {
    "query": "shortest path algorithm",
