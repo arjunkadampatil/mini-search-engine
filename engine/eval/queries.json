@@ -1,0 +1,85 @@
+{
+ "note": "Relevance labels written by hand for this repository (not a standard test collection). Judged on the pooled top 20 of TF-IDF, BM25 and BM25+PageRank. 2 = highly relevant (the article is about the topic), 1 = relevant (covers it substantially), unlisted = not relevant.",
+ "queries": [
+  {
+   "query": "shortest path algorithm",
+   "relevant": {}
+  },
+  {
+   "query": "balanced binary search tree",
+   "relevant": {}
+  },
+  {
+   "query": "hash table collision resolution",
+   "relevant": {}
+  },
+  {
+   "query": "garbage collection",
+   "relevant": {}
+  },
+  {
+   "query": "public key encryption",
+   "relevant": {}
+  },
+  {
+   "query": "sql query optimization",
+   "relevant": {}
+  },
+  {
+   "query": "neural network training",
+   "relevant": {}
+  },
+  {
+   "query": "tcp congestion control",
+   "relevant": {}
+  },
+  {
+   "query": "virtual memory paging",
+   "relevant": {}
+  },
+  {
+   "query": "consensus in distributed systems",
+   "relevant": {}
+  },
+  {
+   "query": "lexical analysis parser",
+   "relevant": {}
+  },
+  {
+   "query": "image segmentation",
+   "relevant": {}
+  },
+  {
+   "query": "sorting algorithm complexity",
+   "relevant": {}
+  },
+  {
+   "query": "turing machine",
+   "relevant": {}
+  },
+  {
+   "query": "ray tracing",
+   "relevant": {}
+  },
+  {
+   "query": "sql injection attack",
+   "relevant": {}
+  },
+  {
+   "query": "word embeddings",
+   "relevant": {}
+  },
+  {
+   "query": "inverted index",
+   "relevant": {}
+  },
+  {
+   "query": "functional programming language",
+   "relevant": {}
+  },
+  {
+   "query": "cache coherence",
+   "relevant": {}
+  }
+ ]
+}
